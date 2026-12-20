@@ -30,7 +30,7 @@ display:grid;grid-template:1fr 1fr/1fr 1fr;gap:0}
 .chip{position:absolute;width:11.4%;transform:translate(-50%,-50%);z-index:2;text-align:center}
 .face{position:relative;width:100%;aspect-ratio:1/1;border-radius:50%;background:#fff;border:2px solid var(--c);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .face b{font-size:clamp(10px,3.4cqw,22px);color:var(--c)}
-.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:4%}
 .nm{display:block;margin-top:1px;font-size:clamp(9px,2.3cqw,14px);font-weight:700;line-height:1.1}
 .chip.RT{--c:var(--trd)}.chip.LT{--c:var(--tld)}.chip.LB{--c:var(--bld)}.chip.RB{--c:var(--brd)}.chip.C{--c:#555}
 .chip.me{z-index:5;transform:translate(-50%,-50%) scale(1.35)}
@@ -89,6 +89,8 @@ const D=[
   ['Lu','ルテチウム',11.7,68.6,'LB'],
   ['Gd','ガドリニウム',27.4,28.2,'LT']
 ];
+/* 画像の探し方：①このHTMLと同じフォルダ → ②公式サイトの17characterフォルダ */
+const SRC=[s=>'chara0_'+s+'.png',s=>'https://17rareearth.github.io/17character/chara0_'+s+'.png'];
 const plot=document.getElementById('plot');
 const me=new URLSearchParams(location.search).get('e');
 D.forEach(([s,n,l,t,q])=>{
@@ -97,7 +99,9 @@ D.forEach(([s,n,l,t,q])=>{
   c.style.left=l+'%';c.style.top=t+'%';c.title=n;
   const f=document.createElement('div');f.className='face';
   const b=document.createElement('b');b.textContent=s;f.appendChild(b);
-  const im=new Image();im.src='chara0_'+s+'.png';im.alt=n;im.onerror=()=>im.remove();f.appendChild(im);
+  const im=new Image();im.alt=n;let k=0;
+  im.onerror=()=>{k++;if(k<SRC.length)im.src=SRC[k](s);else im.remove();};
+  im.src=SRC[0](s);f.appendChild(im);
   const m=document.createElement('span');m.className='nm';m.textContent=s;
   c.append(f,m);plot.appendChild(c);
 });
