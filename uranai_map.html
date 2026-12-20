@@ -66,7 +66,7 @@ display:grid;grid-template:1fr 1fr/1fr 1fr;gap:0}
   <div class="card bl"><h2>静かに支える守り手</h2><p>目立たずに芯を保ち、ここぞで頼られる。</p><span class="m">Tm・Pm・Dy・Lu</span></div>
   <div class="card br"><h2>突き詰めて形にする職人</h2><p>こだわりを行動に変え、結果を出す。</p><span class="m">Ce・Sm・Tb・Ho</span></div>
 </div>
-<p class="note">スカンジウム（Sc）は、ちょうど真ん中のバランス型です。横軸＝行動力＋ひらめき－気づき力、縦軸＝気づき力＋ひらめき－こだわり。キャラ同士が重ならないよう、位置を少しずらしています。</p>
+<p class="note">スカンジウム（Sc）は、ちょうど真ん中のバランス型です。横軸＝行動力＋ひらめき－気づき力、縦軸＝気づき力＋ひらめき－こだわり。</p>
 <a class="back" href="index_uranai.html">← 診断にもどる</a>
 </div>
 <script>
@@ -89,8 +89,8 @@ const D=[
   ['Lu','ルテチウム',11.7,68.6,'LB'],
   ['Gd','ガドリニウム',27.4,28.2,'LT']
 ];
-/* 画像の探し方：①このHTMLと同じフォルダ → ②公式サイトの17characterフォルダ */
-const SRC=[s=>'chara0_'+s+'.png',s=>'https://17rareearth.github.io/17character/chara0_'+s+'.png'];
+/* 画像の探し方：①rareearthzukan の raregame フォルダ → ②このHTMLと同じフォルダ */
+const SRC=[s=>'https://rareearthzukan.github.io/raregame/chara0_'+s+'.png',s=>'chara0_'+s+'.png'];
 const plot=document.getElementById('plot');
 const me=new URLSearchParams(location.search).get('e');
 D.forEach(([s,n,l,t,q])=>{
