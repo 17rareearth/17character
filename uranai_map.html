@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17元素 性格分布図｜レアアース診断</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b3140;--sub:#5d6677;--line:#8a93a3;
+--tr:#ffe9a8;--tl:#fbd5e5;--bl:#d2e1ff;--br:#d0ecca;
+--trd:#9a6b00;--tld:#a8325f;--bld:#2f5aa8;--brd:#2e7a2b}
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f7;color:var(--ink);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN",sans-serif;line-height:1.7}
+.page{max-width:780px;margin:0 auto;padding:20px 14px 40px;background:#fff}
+h1{margin:6px 0 2px;text-align:center;font-size:clamp(22px,5.6vw,34px);letter-spacing:.12em;font-weight:700}
+.lead{margin:0 0 18px;text-align:center;font-size:13px;color:var(--sub)}
+.stage{display:grid;grid-template-columns:1.6rem 1fr 1.6rem;grid-template-rows:auto 1fr auto;gap:4px;align-items:center}
+.ax{font-size:12px;font-weight:700;color:var(--sub);text-align:center}
+.ax.top{grid-column:2}.ax.bot{grid-column:2;grid-row:3}
+.ax.l{grid-column:1;grid-row:2;writing-mode:vertical-rl;margin:auto}
+.ax.r{grid-column:3;grid-row:2;writing-mode:vertical-rl;margin:auto}
+.plot{grid-column:2;grid-row:2;position:relative;aspect-ratio:1/1;container-type:inline-size;
+display:grid;grid-template:1fr 1fr/1fr 1fr;gap:0}
+.plot>i{display:block}.q-tl{border-top-left-radius:10px}.q-tr{border-top-right-radius:10px}.q-bl{border-bottom-left-radius:10px}.q-br{border-bottom-right-radius:10px}
+.plot .q-tl{background:var(--tl)}.plot .q-tr{background:var(--tr)}.plot .q-bl{background:var(--bl)}.plot .q-br{background:var(--br)}
+.plot:before,.plot:after{content:"";position:absolute;background:var(--line);z-index:1}
+.plot:before{left:50%;top:0;bottom:0;width:2px;margin-left:-1px}
+.plot:after{top:50%;left:0;right:0;height:2px;margin-top:-1px}
+.chip{position:absolute;width:11.4%;transform:translate(-50%,-50%);z-index:2;text-align:center}
+.face{position:relative;width:100%;aspect-ratio:1/1;border-radius:50%;background:#fff;border:2px solid var(--c);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.face b{font-size:clamp(10px,3.4cqw,22px);color:var(--c)}
+.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.nm{display:block;margin-top:1px;font-size:clamp(9px,2.3cqw,14px);font-weight:700;line-height:1.1}
+.chip.RT{--c:var(--trd)}.chip.LT{--c:var(--tld)}.chip.LB{--c:var(--bld)}.chip.RB{--c:var(--brd)}.chip.C{--c:#555}
+.chip.me{z-index:5;transform:translate(-50%,-50%) scale(1.35)}
+.chip.me .face{box-shadow:0 0 0 4px #fff,0 0 0 7px #e11d48}
+.chip.me:after{content:"あなた";position:absolute;left:50%;top:-1.5em;transform:translateX(-50%);background:#e11d48;color:#fff;font-size:clamp(9px,2.4cqw,13px);font-weight:700;padding:0 .6em;border-radius:1em;white-space:nowrap}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:22px}
+.card{border-radius:12px;padding:10px 14px}
+.card h2{margin:0;font-size:16px}.card p{margin:2px 0 4px;font-size:12.5px;color:var(--sub)}.card .m{font-size:12.5px;font-weight:700}
+.card.tr{background:var(--tr)}.card.tr h2{color:var(--trd)}
+.card.tl{background:var(--tl)}.card.tl h2{color:var(--tld)}
+.card.bl{background:var(--bl)}.card.bl h2{color:var(--bld)}
+.card.br{background:var(--br)}.card.br h2{color:var(--brd)}
+.note{margin:18px 0 0;font-size:12px;color:var(--sub)}
+.back{display:inline-block;margin-top:18px;color:#4f46e5;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>17元素 性格分布図</h1>
+<p class="lead">17の元素が織りなす個性の世界。あなたの元素は、どこにいる？</p>
+
+<div class="stage">
+  <div class="ax top">▲ 感じ取る（気づき・ひらめき）</div>
+  <div class="ax l">◀ じっくり観察</div>
+  <div class="plot" id="plot"><i class="q-tl"></i><i class="q-tr"></i><i class="q-bl"></i><i class="q-br"></i></div>
+  <div class="ax r">すぐ動く ▶</div>
+  <div class="ax bot">▼ 突き詰める（こだわり）</div>
+</div>
+
+<div class="legend">
+  <div class="card tr"><h2>未来へ引っぱる先導者</h2><p>動きながら先を読み、まわりを巻き込む。</p><span class="m">La・Nd・Eu・Er</span></div>
+  <div class="card tl"><h2>空気を読む感性派</h2><p>変化に気づき、場や人に彩りを添える。</p><span class="m">Y・Pr・Yb・Gd</span></div>
+  <div class="card bl"><h2>静かに支える守り手</h2><p>目立たずに芯を保ち、ここぞで頼られる。</p><span class="m">Tm・Pm・Dy・Lu</span></div>
+  <div class="card br"><h2>突き詰めて形にする職人</h2><p>こだわりを行動に変え、結果を出す。</p><span class="m">Ce・Sm・Tb・Ho</span></div>
+</div>
+<p class="note">スカンジウム（Sc）は、ちょうど真ん中のバランス型です。横軸＝行動力＋ひらめき－気づき力、縦軸＝気づき力＋ひらめき－こだわり。キャラ同士が重ならないよう、位置を少しずらしています。</p>
+<a class="back" href="index_uranai.html">← 診断にもどる</a>
+</div>
+<script>
+const D=[
+  ['Tm','ツリウム',36.0,69.0,'LB'],
+  ['Sc','スカンジウム',50.0,50.0,'C'],
+  ['Y','イットリウム',41.8,29.5,'LT'],
+  ['La','ランタン',78.0,38.1,'RT'],
+  ['Ce','セリウム',91.3,67.6,'RB'],
+  ['Pr','プラセオジム',14.9,40.4,'LT'],
+  ['Nd','ネオジム',91.1,40.4,'RT'],
+  ['Pm','プロメチウム',29.5,83.9,'LB'],
+  ['Sm','サマリウム',86.7,89.9,'RB'],
+  ['Eu','ユウロピウム',64.4,10.1,'RT'],
+  ['Tb','テルビウム',69.8,66.5,'RB'],
+  ['Dy','ジスプロシウム',41.8,89.9,'LB'],
+  ['Ho','ホルミウム',69.0,83.5,'RB'],
+  ['Er','エルビウム',58.2,30.3,'RT'],
+  ['Yb','イッテルビウム',35.4,14.6,'LT'],
+  ['Lu','ルテチウム',11.7,68.6,'LB'],
+  ['Gd','ガドリニウム',27.4,28.2,'LT']
+];
+const plot=document.getElementById('plot');
+const me=new URLSearchParams(location.search).get('e');
+D.forEach(([s,n,l,t,q])=>{
+  const c=document.createElement('div');
+  c.className='chip '+q+(s===me?' me':'');
+  c.style.left=l+'%';c.style.top=t+'%';c.title=n;
+  const f=document.createElement('div');f.className='face';
+  const b=document.createElement('b');b.textContent=s;f.appendChild(b);
+  const im=new Image();im.src='chara0_'+s+'.png';im.alt=n;im.onerror=()=>im.remove();f.appendChild(im);
+  const m=document.createElement('span');m.className='nm';m.textContent=s;
+  c.append(f,m);plot.appendChild(c);
+});
+</script>
+</body>
+</html>
